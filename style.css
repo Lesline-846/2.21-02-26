@@ -1,0 +1,35 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: #f9f9f9; }
+
+    /* Header Styles */
+    header { background: #2980b9; color: white; padding: 10px 20px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; }
+
+    /* Logo and Slogan */
+    .logo-slogan { display: flex; align-items: center; gap: 10px; }
+    .logo { height: 50px; width: 50px; }
+    .slogan { font-size: 18px; font-weight: bold; }
+
+    /* Top-right icons */
+    .top-icons i { font-size: 22px; margin-left: 20px; cursor: pointer; transition: transform 0.2s; }
+    .top-icons i:hover { transform: scale(1.2); }
+
+    /* Search Section */
+    .search-section { margin-top: 20px; text-align: center; }
+    .search-section input {
+      width: 50%; padding: 12px 15px; border-radius: 5px 0 0 5px; border: none; outline: none;
+      font-size: 16px;
+    }
+    .search-section button {
+      padding: 12px 20px; border: none; border-radius: 0 5px 5px 0; background: #e67e22; color: white;
+      font-size: 16px; cursor: pointer; transition: background 0.3s;
+    }
+    .search-section button:hover { background: #d35400; }
+
+    /* Responsive */
+    @media(max-width:768px){
+      .search-section input { width: 70%; }
+      .top-icons i { margin-left: 10px; font-size: 20px; }
+      .slogan { display: none; }
+    }
+ 

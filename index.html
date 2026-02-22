@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenya Pharmacy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { background:#f9f9f9; }
+
+header { background:#2980b9; color:white; padding:10px 20px; }
+.top-bar { display:flex; justify-content:space-between; align-items:center; }
+
+.logo-slogan { display:flex; align-items:center; gap:10px; }
+.logo { height:50px; width:50px; }
+.slogan { font-size:18px; font-weight:bold; }
+
+.top-icons i { font-size:22px; margin-left:20px; cursor:pointer; transition:transform 0.2s; }
+.top-icons i:hover { transform:scale(1.2); }
+
+.search-section { margin-top:20px; text-align:center; }
+.search-section input {
+  width:50%; padding:12px 15px; border-radius:5px 0 0 5px; border:none; outline:none;
+  font-size:16px;
+}
+.search-section button {
+  padding:12px 20px; border:none; border-radius:0 5px 5px 0; background:#e67e22; color:white;
+  font-size:16px; cursor:pointer; transition:background 0.3s;
+}
+.search-section button:hover { background:#d35400; }
+
+table { width:100%; border-collapse:collapse; margin:20px 0; }
+th, td { padding:12px; border:1px solid #ccc; text-align:left; }
+th { background:#2980b9; color:white; }
+tr:nth-child(even) { background:#ecf0f1; }
+.prescription { color:red; font-weight:bold; }
+.otc { color:green; font-weight:bold; }
+
+@media(max-width:768px){
+  .search-section input { width:70%; }
+  .top-icons i { margin-left:10px; font-size:20px; }
+  .slogan { display:none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="logo-slogan">
+      <img src="logo.png" alt="Pharmacy Logo" class="logo">
+      <span class="slogan">Your Health, Our Priority</span>
+    </div>
+    <div class="top-icons">
+      <i class="fas fa-user" title="User"></i>
+      <i class="fas fa-shopping-cart" title="Cart"></i>
+      <i class="fas fa-bars" title="Menu"></i>
+    </div>
+  </div>
+  <div class="search-section">
+    <input type="text" id="searchInput" placeholder="Search for a drug...">
+    <button onclick="searchDrug()">Search</button>
+  </div>
+</header>
+
+<section>
+  <table id="drugTable">
+    <thead>
+      <tr>
+        <th>Drug Name</th>
+        <th>Strength</th>
+        <th>Price (KES)</th>
+        <th>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Drugs injected by JS -->
+    </tbody>
+  </table>
+</section>
+
+<script>
+
+const drugs = [
+  { name:"Paracetamol", strength:"500mg", price:50, type:"OTC" },
+  { name:"Ibuprofen", strength:"400mg", price:80, type:"OTC" },
+  { name:"Aspirin", strength:"75mg", price:60, type:"OTC" },
+  { name:"Vitamin C", strength:"500mg", price:40, type:"OTC" },
+  { name:"Cough Syrup", strength:"100ml", price:150, type:"OTC" },
+  { name:"Chlorpheniramine", strength:"4mg", price:100, type:"OTC" },
+  { name:"Cetirizine", strength:"10mg", price:120, type:"OTC" },
+  { name:"Loperamide", strength:"2mg", price:70, type:"OTC" },
+  { name:"Metformin", strength:"500mg", price:200, type:"Prescription" },
+  { name:"Glibenclamide", strength:"5mg", price:180, type:"Prescription" },
+  { name:"Amoxicillin", strength:"500mg", price:120, type:"Prescription" },
+  { name:"Azithromycin", strength:"250mg", price:180, type:"Prescription" },
+  { name:"Ciprofloxacin", strength:"500mg", price:220, type:"Prescription" },
+  { name:"Doxycycline", strength:"100mg", price:200, type:"Prescription" },
+  { name:"Omeprazole", strength:"20mg", price:150, type:"Prescription" },
+  { name:"Pantoprazole", strength:"40mg", price:180, type:"Prescription" },
+  { name:"Salbutamol Inhaler", strength:"100mcg", price:500, type:"Prescription" },
+  { name:"Fluticasone Nasal Spray", strength:"50mcg", price:450, type:"Prescription" },
+  { name:"Hydrocortisone Cream", strength:"1%", price:120, type:"OTC" },
+  { name:"Furosemide", strength:"40mg", price:90, type:"Prescription" },
+  { name:"Amlodipine", strength:"5mg", price:150, type:"Prescription" },
+  { name:"Losartan", strength:"50mg", price:180, type:"Prescription" },
+  { name:"Simvastatin", strength:"20mg", price:200, type:"Prescription" },
+  { name:"Cetomacrogol Cream", strength:"100g", price:100, type:"OTC" },
+  { name:"Antacid Tablets", strength:"500mg", price:60, type:"OTC" },
+  { name:"Multivitamin Syrup", strength:"100ml", price:150, type:"OTC" },
+  { name:"Ferrous Sulphate", strength:"200mg", price:90, type:"OTC" },
+  { name:"Prednisolone", strength:"5mg", price:250, type:"Prescription" },
+  { name:"Salicylic Acid", strength:"2%", price:80, type:"OTC" },
+  { name:"Diclofenac", strength:"50mg", price:120, type:"Prescription" },
+  { name:"Naproxen", strength:"250mg", price:150, type:"Prescription" },
+  { name:"Hydroxyzine", strength:"25mg", price:180, type:"Prescription" },
+  { name:"Metronidazole", strength:"400mg", price:130, type:"Prescription" },
+  { name:"Clotrimazole Cream", strength:"1%", price:110, type:"OTC" },
+  { name:"Ketoconazole Shampoo", strength:"100ml", price:220, type:"OTC" },
+  { name:"Loratadine", strength:"10mg", price:120, type:"OTC" },
+  { name:"Paracetamol Syrup", strength:"120mg/5ml", price:100, type:"OTC" },
+  { name:"Cefuroxime", strength:"250mg", price:250, type:"Prescription" },
+  { name:"Prednisone", strength:"10mg", price:300, type:"Prescription" },
+  { name:"Clopidogrel", strength:"75mg", price:250, type:"Prescription" },
+  { name:"Warfarin", strength:"5mg", price:280, type:"Prescription" },
+  { name:"Lisinopril", strength:"10mg", price:200, type:"Prescription" },
+  { name:"Hydralazine", strength:"50mg", price:220, type:"Prescription" },
+];
+
+function displayDrugs() {
+  const tableBody = document.querySelector("#drugTable tbody");
+  tableBody.innerHTML = "";
+  drugs.forEach(drug => {
+    const row = document.createElement("tr");
+    const nameCell = document.createElement("td"); nameCell.textContent = drug.name;
+    const strengthCell = document.createElement("td"); strengthCell.textContent = drug.strength;
+    const priceCell = document.createElement("td"); priceCell.textContent = drug.price;
+    const typeCell = document.createElement("td"); typeCell.textContent = drug.type;
+    typeCell.className = drug.type.toLowerCase();
+    row.appendChild(nameCell);
+    row.appendChild(strengthCell);
+    row.appendChild(priceCell);
+    row.appendChild(typeCell);
+    tableBody.appendChild(row);
+  });
+}
+
+// Search function
+function searchDrug() {
+  const query = document.getElementById("searchInput").value.toLowerCase();
+  const tableBody = document.querySelector("#drugTable tbody");
+  tableBody.innerHTML = "";
+  drugs.forEach(drug => {
+    if(drug.name.toLowerCase().includes(query) || drug.strength.toLowerCase().includes(query)) {
+      const row = document.createElement("tr");
+      const nameCell = document.createElement("td"); nameCell.textContent = drug.name;
+      const strengthCell = document.createElement("td"); strengthCell.textContent = drug.strength;
+      const priceCell = document.createElement("td"); priceCell.textContent = drug.price;
+      const typeCell = document.createElement("td"); typeCell.textContent = drug.type;
+      typeCell.className = drug.type.toLowerCase();
+      row.appendChild(nameCell);
+      row.appendChild(strengthCell);
+      row.appendChild(priceCell);
+      row.appendChild(typeCell);
+      tableBody.appendChild(row);
+    }
+  });
+}
+
+displayDrugs();
+</script>
+</body>
+</html>
